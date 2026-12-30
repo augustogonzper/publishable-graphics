@@ -145,3 +145,4 @@ Run Python commands with `python3` / `python` (or `uv run python ...` in `uv`-ma
 - *Observable Plot* — Observable ([observablehq.com/plot](https://observablehq.com/plot/))
 - *Makie / CairoMakie.jl* — Makie Org ([docs.makie.org](https://docs.makie.org/))
 - *diagram-design* — Cathryn Lavery ([github.com/cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design))
+- *tidyplots* (`colors_discrete_friendly` / Okabe-Ito palette) — Jan Broder Engler ([github.com/jbengler/tidyplots](https://github.com/jbengler/tidyplots))

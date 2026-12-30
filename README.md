@@ -99,9 +99,10 @@ publishable-graphics/
 
 ## Origin & Attribution
 
-Publishable Graphics builds on two open-source projects (plus the Okabe-Ito / `tidyplots` palette):
+Publishable Graphics builds on or draws from three open-source projects:
 1. **Observable Plot** ([observablehq/plot](https://github.com/observablehq/plot), ISC License) for data charts.
 2. **`diagram-design`** by Cathryn Lavery ([cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), MIT License, pinned in [UPSTREAM.txt](vendor/diagram-design/UPSTREAM.txt) at commit `6b8ce86`) for diagram types and geometry checks, extended with [profiles/diagramas.md](profiles/diagramas.md) and [scripts/diagram_lib.py](scripts/diagram_lib.py).
+3. **`tidyplots`** by Jan Broder Engler ([jbengler/tidyplots](https://github.com/jbengler/tidyplots), MIT License): no code from `tidyplots` is redistributed; only its `colors_discrete_friendly` Okabe-Ito palette is adapted in [profiles/tidyplots.json](profiles/tidyplots.json).
 
 ---
 

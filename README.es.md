@@ -99,9 +99,10 @@ publishable-graphics/
 
 ## Origen y atribución
 
-Publishable Graphics se apoya en dos proyectos open source (además de la paleta segura para daltonismo de Okabe-Ito / `tidyplots`):
+Publishable Graphics se apoya en tres proyectos open source:
 1. **Observable Plot** ([observablehq/plot](https://github.com/observablehq/plot), licencia ISC) para gráficos de datos.
 2. **`diagram-design`** de Cathryn Lavery ([cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), licencia MIT, fijado en [UPSTREAM.txt](vendor/diagram-design/UPSTREAM.txt) en el commit `6b8ce86`) para tipos de diagramas y verificación geométrica, extendido con [profiles/diagramas.md](profiles/diagramas.md) y [scripts/diagram_lib.py](scripts/diagram_lib.py).
+3. **`tidyplots`** de Jan Broder Engler ([jbengler/tidyplots](https://github.com/jbengler/tidyplots), licencia MIT): no se redistribuye código de `tidyplots`; únicamente se adapta su paleta `colors_discrete_friendly` (basada en Okabe-Ito) en [profiles/tidyplots.json](profiles/tidyplots.json).
 
 ---
 
