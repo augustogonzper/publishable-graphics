@@ -1,6 +1,6 @@
 [English](README.md) | [Español](README.es.md)
 
-# Gráficos y Diagramas Publicables (`publishable-charts`)
+# Gráficos y Diagramas Publicables (`publishable-graphics`)
 
 **Gráficos de datos y diagramas editoriales de calidad publicable para cualquier agente de IA.**  
 Funciona con Claude Code, Codex CLI, Antigravity, Cursor, Gemini CLI, GitHub Copilot y cualquier entorno compatible con el estándar abierto [Agent Skills](https://agentskills.io/).
@@ -53,11 +53,11 @@ Apuntá tu agente a un dataset, script de análisis o arquitectura de software y
 ## Instalación e inicio rápido
 
 ### 1. Instalar la skill en tu agente de IA
-Copiá o enlazá (symlink) esta carpeta como `publishable-charts` en el directorio de skills de tu agente:
-- **Estándar abierto / Codex / Antigravity (proyecto):** `.agents/skills/publishable-charts/`
-- **Antigravity (global):** `~/.gemini/config/skills/publishable-charts/`
-- **Claude Code:** `.claude/skills/publishable-charts/` (o `~/.claude/skills/publishable-charts/`)
-- **Cursor:** `.cursor/skills/publishable-charts/`
+Copiá o enlazá (symlink) esta carpeta como `publishable-graphics` en el directorio de skills de tu agente (o instalá con `npx skills add augustogonzper/publishable-graphics`):
+- **Estándar abierto / Codex / Antigravity (proyecto):** `.agents/skills/publishable-graphics/`
+- **Antigravity (global):** `~/.gemini/config/skills/publishable-graphics/`
+- **Claude Code:** `.claude/skills/publishable-graphics/` (o `~/.claude/skills/publishable-graphics/`)
+- **Cursor:** `.cursor/skills/publishable-graphics/`
 
 ### 2. Instalar dependencias de Node (una sola vez, para `render.mjs` y rasterización PNG)
 ```bash

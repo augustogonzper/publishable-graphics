@@ -1,6 +1,6 @@
 [English](README.md) | [Español](README.es.md)
 
-# Publishable Graphics (`publishable-charts`)
+# Publishable Graphics
 
 **Publication-grade data charts and editorial diagrams for any AI coding agent.**  
 Works with Claude Code, Codex CLI, Antigravity, Cursor, Gemini CLI, GitHub Copilot, and any host supporting the open [Agent Skills](https://agentskills.io/) standard.
@@ -53,11 +53,11 @@ Point your agent at a dataset, analysis script, or system architecture and get *
 ## Installation & Quick Start
 
 ### 1. Install the skill in your AI agent
-Copy or symlink this folder as `publishable-charts` into your agent's skills directory:
-- **Open standard / Codex / Antigravity (project):** `.agents/skills/publishable-charts/`
-- **Antigravity (global):** `~/.gemini/config/skills/publishable-charts/`
-- **Claude Code:** `.claude/skills/publishable-charts/` (or `~/.claude/skills/publishable-charts/`)
-- **Cursor:** `.cursor/skills/publishable-charts/`
+Copy or symlink this folder as `publishable-graphics` into your agent's skills directory (or install via `npx skills add augustogonzper/publishable-graphics`):
+- **Open standard / Codex / Antigravity (project):** `.agents/skills/publishable-graphics/`
+- **Antigravity (global):** `~/.gemini/config/skills/publishable-graphics/`
+- **Claude Code:** `.claude/skills/publishable-graphics/` (or `~/.claude/skills/publishable-graphics/`)
+- **Cursor:** `.cursor/skills/publishable-graphics/`
 
 ### 2. Install Node dependencies (once, for `render.mjs` and PNG rasterization)
 ```bash

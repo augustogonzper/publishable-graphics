@@ -49,7 +49,7 @@ using Printf
 """
     load_publishable_theme(profile_path; dark=false, preset="report")
 
-Load a publishable-charts JSON profile and return `(theme, tokens, size_pt)`.
+Load a publishable-graphics JSON profile and return `(theme, tokens, size_pt)`.
 `size_pt` is in typographic points (1 in = 72 pt, 1 cm = 28.346 pt) so exporting
 with `pt_per_unit = 1` matches physical print dimensions exactly.
 """

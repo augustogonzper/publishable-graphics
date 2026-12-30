@@ -1,5 +1,5 @@
 ---
-name: publishable-charts
+name: publishable-graphics
 description: >-
   Create publication-grade data charts (Observable Plot, Julia CairoMakie,
   R ggplot2, Python matplotlib) and editorial architecture, process, or
@@ -15,7 +15,7 @@ Produce executive- and journal-grade **data charts** (axes and numbers) and **ed
 
 ## Guardrails
 - **Separate data charts from box-and-arrow diagrams.** If the graphic plots quantitative data on axes, use a charting engine (Step 3 + [engines.md](references/engines.md)). Never use `vendor/diagram-design`'s statistical chart guides (`type-bar`, `type-line`, `type-scatter`, `type-heatmap`, `type-waterfall`) to plot real datasets.
-- **Honor the boundary with living repo docs.** Use `publishable-charts` for branded, publication-grade editorial SVGs/PNGs/PDFs for reports, decks, papers, or specs. For codebase-grounded, version-controlled Mermaid or Structurizr documentation inside a repo, defer to a dedicated repo-architecture skill if available or write Mermaid/Structurizr directly.
+- **Honor the boundary with living repo docs.** Use `publishable-graphics` for branded, publication-grade editorial SVGs/PNGs/PDFs for reports, decks, papers, or specs. For codebase-grounded, version-controlled Mermaid or Structurizr documentation inside a repo, defer to a dedicated repo-architecture skill if available or write Mermaid/Structurizr directly.
 - **Never hardcode "blue" or raw hex colors in specs or diagrams.** Always pull semantic tokens (`accent`, `context`, `contextDark`, `text`, `diagram.light`/`diagram.dark`) from the active profile, and never mix two profiles in the same report.
 - **Validate every new or modified profile before rendering.** Run `node scripts/validate_profile.mjs` and require exit `0` before shipping any visual using that profile.
 - **Inspect rendered PNGs before delivery.** Never deliver a chart or diagram without visually checking the rasterized output with your file/image-reading tool for clipping, overlaps, contrast, and spacing. Save deliverables and source scripts in the workspace (never assume host-specific doc or file-send widgets).
