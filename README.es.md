@@ -11,10 +11,10 @@ Apuntá tu agente a un dataset, script de análisis o arquitectura de software y
 
 ## Qué produce
 
-| Gráficos de datos (Observable Plot, Julia, R, Python) | Diagramas editoriales (`diagram_lib.py` + `diagram-design`) |
-|---|---|
-| ![Ejemplo de gráfico de barras agrupadas](examples/margen-pasarela.png) | ![Ejemplo de diagrama C4 de contenedores](examples/diagramas/19-contenedores.png) |
-| **Título que afirma el hallazgo con su número**, contexto en gris + un solo acento de marca, etiquetas directas, formato numérico local y pie con fuente/supuestos. | **Título con la conclusión**, conectores ortogonales redondeados (`elbow()`), etiquetas de flecha con máscara opaca, formas con significado y cero tramos superpuestos. |
+| Gráficos ejecutivos (Observable Plot, Julia, R, Python) | Figuras científicas (`tidyplots` + modo `\caption`) | Diagramas editoriales (`diagram_lib.py` + `diagram-design`) |
+|---|---|---|
+| ![Ejemplo de gráfico de barras agrupadas](examples/margen-pasarela.png) | ![Ejemplo de figura científica multipanel](examples/scientific/dose_response.png) | ![Ejemplo de diagrama C4 de contenedores](examples/diagramas/19-contenedores.png) |
+| **Título que afirma el hallazgo con su número**, contexto en gris + un solo acento de marca, etiquetas directas, formato numérico local y pie con fuente/supuestos. | **Paneles A/B listos para paper**, paleta Okabe–Ito segura para daltonismo, bandas IC 95% + réplicas, ticks hacia adentro y sin título interno para `\caption`. | **Título con la conclusión**, conectores ortogonales redondeados (`elbow()`), etiquetas de flecha con máscara opaca, formas con significado y cero tramos superpuestos. |
 
 ---
 

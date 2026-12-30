@@ -11,10 +11,10 @@ Point your agent at a dataset, analysis script, or system architecture and get *
 
 ## What It Produces
 
-| Data Charts (Observable Plot, Julia, R, Python) | Editorial Diagrams (`diagram_lib.py` + `diagram-design`) |
-|---|---|
-| ![Grouped bar chart example](examples/margen-pasarela.png) | ![C4 container diagram example](examples/diagramas/19-contenedores.png) |
-| **Finding-first title with its number**, gray context + single brand accent, direct bar labels, locale-formatted numbers, and source/assumptions footer. | **Conclusion-first title**, orthogonal rounded connectors (`elbow()`), masked edge labels, semantic shapes, and zero overlapping trunks. |
+| Executive Charts (Observable Plot, Julia, R, Python) | Scientific Figures (`tidyplots` + A/B Caption Mode) | Editorial Diagrams (`diagram_lib.py` + `diagram-design`) |
+|---|---|---|
+| ![Grouped bar chart example](examples/margen-pasarela.png) | ![Multi-panel scientific figure example](examples/scientific/dose_response.png) | ![C4 container diagram example](examples/diagramas/19-contenedores.png) |
+| **Finding-first title with its number**, gray context + single brand accent, direct bar labels, locale-formatted numbers, and source/assumptions footer. | **Paper-ready A/B panels**, Okabe–Ito CVD-safe palette, 95% CI ribbons + replicates, inward ticks, and no internal title for LaTeX `\caption`. | **Conclusion-first title**, orthogonal rounded connectors (`elbow()`), masked edge labels, semantic shapes, and zero overlapping trunks. |
 
 ---
 
