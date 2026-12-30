@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TÍTULO DEL GRÁFICO</title>
+<style>
+  /* Tokens del perfil activo: copiar los colores desde profiles/<perfil>.json
+     (modo claro: background, text, textSecondary, grid, accent, context;
+      modo oscuro: bloque dark.* del mismo JSON). */
+  :root {
+    --bg: #FFFFFF;
+    --text: #1F1E1D;
+    --muted: #6B6A66;
+    --grid: #E6E5E0;
+    --accent: #2F6FDB;
+    --context: #B9B7AE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1B1A;
+      --text: #EDEDEA;
+      --muted: #A8A7A2;
+      --grid: #33322F;
+      --context: #5F5E5A;
+      --accent: #6EA1FF;
+    }
+  }
+  body { margin:0; padding:24px; background:var(--bg); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:var(--text); }
+  figure { margin:0 auto; max-width:760px; }
+  h1 { font-size:19px; line-height:1.3; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  figcaption { color:var(--muted); font-size:11px; margin-top:12px; line-height:1.5; }
+  #chart svg { overflow:visible; }
+</style>
+</head>
+<body>
+<figure>
+  <h1>El título dice el hallazgo, con su número</h1>
+  <p class="sub">Qué se mide, en qué unidad y para qué período</p>
+  <div id="chart"></div>
+  <figcaption>Nota: supuestos relevantes.<br>Fuente: origen de los datos.</figcaption>
+</figure>
+<script type="module">
+  // Entornos offline / sin CDN: descargar el bundle ESM autocontenido de Observable Plot
+  // (p. ej. https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm o empaquetado local
+  // desde scripts/node_modules) en ./vendor/plot.esm.js y cambiar este import a "./vendor/plot.esm.js".
+  import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm";
+
+  const LOCALE = "es-PY"; // sincronizar con "locale" en profiles/<perfil>.json
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  // DATOS: reemplazar
+  const data = [ { x: "A", y: 10 }, { x: "B", y: 24 }, { x: "C", y: 16 } ];
+  const destacado = "B";
+  const draw = () => {
+    const el = document.getElementById("chart");
+    el.replaceChildren(Plot.plot({
+      width: Math.min(760, el.clientWidth || 760), height: 340, marginLeft: 48,
+      style: { fontFamily: "inherit", fontSize: "12px", color: css("--text"), background: "transparent" },
+      x: { label: null }, y: { label: null, grid: true, tickSize: 0 },
+      marks: [
+        Plot.ruleY([0]),
+        Plot.barY(data, { x: "x", y: "y", fill: (d) => (d.x === destacado ? css("--accent") : css("--context")), tip: true }),
+        Plot.text(data, { x: "x", y: "y", text: (d) => d.y.toLocaleString(LOCALE), dy: -8, fill: css("--text") }),
+      ],
+    }));
+  };
+  draw();
+
+  // Redibujar automáticamente cuando el usuario alterna modo claro/oscuro
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+  // Debounce de 150ms para no spammear Plot.plot() al redimensionar la ventana
+  let resizeTimer;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 150);
+  });
+</script>
+</body>
+</html>

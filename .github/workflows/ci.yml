@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check JS syntax
+        run: |
+          node --check scripts/render.mjs
+          node --check scripts/validate_profile.mjs
+          node --check scripts/build_profile.mjs
+
+      - name: Validate brand profiles (schema + WCAG 2.1)
+        run: node scripts/validate_profile.mjs
+
+      - name: Smoke-test build_profile.mjs (create + edit + WCAG)
+        run: |
+          node scripts/build_profile.mjs --name ci-test --accent "#38BDF8" --neutral cool --out /tmp/ci-test.json
+          node scripts/validate_profile.mjs /tmp/ci-test.json
+          node scripts/build_profile.mjs --edit /tmp/ci-test.json --accent "#D946EF" --academic
+          node scripts/validate_profile.mjs /tmp/ci-test.json
+
+      - name: Verify diagram SVGs (self_check + verify_geometry)
+        run: |
+          python3 - <<'EOF'
+          import pathlib, subprocess, sys, tempfile
+
+          root = pathlib.Path(".")
+          self_check = root / "vendor/diagram-design/scripts/self_check.py"
+          verify = root / "vendor/diagram-design/scripts/verify_geometry.py"
+
+          with tempfile.TemporaryDirectory() as td:
+              for svg in sorted((root / "examples/diagramas").glob("*.svg")):
+                  html = pathlib.Path(td) / f"{svg.stem}.html"
+                  html.write_text(
+                      f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>{svg.stem}</title></head>"
+                      f"<body>{svg.read_text(encoding='utf-8')}</body></html>",
+                      encoding="utf-8",
+                  )
+                  for script in (self_check, verify):
+                      res = subprocess.run([sys.executable, str(script), str(html)], check=False)
+                      if res.returncode != 0:
+                          sys.exit(res.returncode)
+          print("All diagram checks passed.")
+          EOF

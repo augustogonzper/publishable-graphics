@@ -1,0 +1,1 @@
+upstream: https://github.com/cathrynlavery/diagram-design @ 6b8ce86 (2026-12-08)
