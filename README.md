@@ -51,7 +51,15 @@ It enforces consistent typography, direct labeling, WCAG 2.1 contrast, and clean
 
 ## Installation & Quick Start
 
-### 1. Install the skill
+### No coding or GitHub account required
+Once installed, you do not need to write code. Attach a CSV, Excel file, or plain-text notes and ask in everyday language (for example, *"Make a sorted bar chart for a presentation"* or *"Draw a process diagram from these steps"*).
+
+- **Install via your AI agent:** If your agent has terminal and internet access (Antigravity, Claude Code, Cursor, Codex), paste the repository link and ask:
+  `Install the skill from https://github.com/augustogonzper/publishable-graphics and run npm install inside scripts/.`
+- **Install without Git (ZIP):** Click **Code > Download ZIP** on GitHub, extract the folder as `publishable-graphics` inside your agent's skills directory, and run `npm install` inside `scripts/` (requires [Node.js](https://nodejs.org/)).
+- **Web-only AI chats (no local terminal):** In browser-only chats (such as standard Claude.ai or ChatGPT web without local execution), you can still share `SKILL.md` and `templates/artifact-plot.html` so the assistant applies the visual rules and outputs interactive HTML charts, though local PNG/PDF/R/Julia/Python scripts will not run there.
+
+### 1. Install the skill (CLI / manual paths)
 Copy or symlink this repository as `publishable-graphics` into your agent's skills directory (or run `npx skills add augustogonzper/publishable-graphics`):
 - **Codex / Antigravity (project):** `.agents/skills/publishable-graphics/`
 - **Antigravity (global):** `~/.gemini/config/skills/publishable-graphics/`

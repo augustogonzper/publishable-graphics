@@ -27,7 +27,7 @@ Produce executive- and journal-grade **data charts** (axes and numbers) and **ed
 Before writing code, confirm the essentials (skip any already specified by the user):
 - **Audience & decision:** Who will read this and what decision should it support? (Drives the finding-first title and detail budget; if no decision changes, skip the visual.)
 - **Output medium, preset & theme:** `report`, `slide-16x9`, `print-single`, `print-double`, `social-square`, or interactive HTML? Light mode, dark mode (`--dark` / `theme="dark"`), or adaptive (`theme="auto"`)?
-- **Active language/stack & vector need:** Is the analysis in Julia, R, Python, or JS/Node? Does a designer need editable `<text>` SVG (Observable Plot, R `svglite`, Python `matplotlib`) or exact print physical sizing (Julia `CairoMakie` with `pt_per_unit = 1`)?
+- **Active language/stack & vector need:** For coding projects, check whether the analysis is in Julia, R, Python, or JS/Node, and whether editable `<text>` SVG or exact print physical sizing (`pt_per_unit = 1`) is needed. For non-technical or business requests (e.g., CSV/Excel/plain text with no codebase), do not ask about programming languages: default silently to Observable Plot (`render.mjs` for SVG/PNG, or `templates/artifact-plot.html` for web/no-Node chats).
 - **Brand profile & locale:** Use an existing profile (`default`, `tidyplots`, `violet`, or project profile in `profiles/`) or create a new brand profile? Confirm language and `theme.locale` (e.g., `es-PY`, `en-US`).
 
 ### 2. Choose Engine & Destination
