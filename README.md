@@ -97,27 +97,11 @@ publishable-graphics/
 
 ---
 
-## Origin & Evolution
+## Origin & Attribution
 
-This skill was originally built by combining two open-source foundations into a single editorial workflow (first packaged as `publishable-charts.skill` for Claude):
+Publishable Graphics builds upon two open-source foundations (plus the Okabe–Ito / `tidyplots` colorblind-safe palette):
 1. **Observable Plot** ([observablehq/plot](https://github.com/observablehq/plot), ISC License) for data charts.
 2. **`diagram-design`** by Cathryn Lavery ([cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), MIT License, pinned in [UPSTREAM.txt](vendor/diagram-design/UPSTREAM.txt) at commit `6b8ce86`) for diagram types and geometry verification, extended with [profiles/diagramas.md](profiles/diagramas.md) and [scripts/diagram_lib.py](scripts/diagram_lib.py).
-
-<details>
-<summary>What changed from the initial v1 package (<code>publishable-charts.skill</code>) to this version</summary>
-
-| Area | Initial v1 (`publishable-charts.skill`) | Current Version (`publishable-graphics`) |
-|---|---|---|
-| **Charting Engines** | Tied exclusively to **Observable Plot** (Node + HTML). | Multi-engine via [references/engines.md](references/engines.md): **Julia (`CairoMakie.jl` + `AlgebraOfGraphics.jl`)**, **R (`ggplot2` + `svglite`/`ragg`)**, **Python (`matplotlib`/`altair`)**, and **Observable Plot**, all sharing `profiles/*.json`. |
-| **Dependencies (`scripts/package.json`)** | Imported `d3` in `render.mjs` without declaring it in `package.json`. | Declared `"d3": "^7.9.0"` explicitly; added `render` and `validate-profiles` npm scripts. |
-| **CLI Renderer (`scripts/render.mjs`)** | `esc()` missed `"` / `'`; `--profile` failed on Windows `\`; flags broke before positional args; `wrap()` emitted a blank line on long first words; light mode only. | Full XML escaping; Windows-safe path resolution; order-independent CLI flag parsing; fixed `wrap()`; added `--preset`, `--dark`, and `--svg-in` (Playwright-free SVG→PNG rasterization via `@resvg/resvg-js`). |
-| **WCAG & Profiles (`profiles/*.json`)** | `good` (`#1F9E89`) failed WCAG AA (`3.33:1`); `margen-pasarela.mjs` used `#8C8C96` with white text (`3.33:1`); sample brand profile copied blue (`#2f6fdb`) into `diagram`; no dark chart palette or validator. | Added [scripts/validate_profile.mjs](scripts/validate_profile.mjs) (28 WCAG 2.1 checks/profile); added scientific [tidyplots.json](profiles/tidyplots.json); darkened `good` to `#147A6A` (`5.22:1`); added `contextDark` (`>= 5.18:1`), `dark` chart palettes, 5 `presets`, and anonymized [violet.json](profiles/violet.json) (`#5B3FD9` / `#9E8BEB`). |
-| **Diagram Library (`scripts/diagram_lib.py`)** | Generated SVGs failed `self_check.py` (used `aria-label` instead of `<title>`/`<desc>` + `aria-labelledby`); global `warnings` never reset; hardcoded width/font; no background rect, masked edge labels, or static light/dark mode. | Emits `<title id="{mid}-title">`, `<desc id="{mid}-desc">`, and `aria-labelledby` (passes `self_check.py`); adds `reset_warnings()`, `edge_label()`, `legend()`, `.dg-bg`, profile `width`/`font`, and `theme="auto"\|"light"\|"dark"`. |
-| **Diagram Examples** | `19-contenedores.svg` had 2 overlapping bus routes flagged by `verify_geometry.py` (155 px and 110 px); `maquina_de_estados.py` bypassed `diagram_lib.py` helpers. | Fixed routing in [arquitectura_c4.py](examples/diagramas/arquitectura_c4.py) and updated [maquina_de_estados.py](examples/diagramas/maquina_de_estados.py); all 3 shipped SVGs pass `self_check.py` and `verify_geometry.py` with `0` findings. |
-| **HTML Template (`templates/artifact-plot.html`)** | `resize` redrew without debounce; ignored live `prefers-color-scheme` changes; hardcoded `es-PY`. | Added 150 ms debounced `resize`, `matchMedia` dark-mode listener, configurable `LOCALE`, and offline vendoring notes. |
-| **Agent Skill (`SKILL.md`)** | Written in Spanish; tied to Claude-only tools (`Claude Doc`, `SendUserFile`, `--cds-*`), Playwright for PNG previews, and `python3` only; overlapped with repo architecture skills. | Rewritten in English and made **agent-agnostic** (no host-specific tool names or sibling skill dependencies); Playwright-free `--svg-in` preview; `python3`/`python` + `uv run` support; clear boundary vs. living repo docs. |
-
-</details>
 
 ---
 

@@ -97,27 +97,11 @@ publishable-graphics/
 
 ---
 
-## Origen y evolución
+## Origen y atribución
 
-Esta skill nació combinando dos bases open-source dentro de un único flujo editorial (empaquetada inicialmente como `publishable-charts.skill` para Claude):
+Publishable Graphics se apoya en dos bases open-source (además de la paleta segura para daltonismo de Okabe–Ito / `tidyplots`):
 1. **Observable Plot** ([observablehq/plot](https://github.com/observablehq/plot), licencia ISC) para gráficos de datos.
 2. **`diagram-design`** de Cathryn Lavery ([cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), licencia MIT, fijado en [UPSTREAM.txt](vendor/diagram-design/UPSTREAM.txt) en el commit `6b8ce86`) para tipos de diagramas y verificación geométrica, extendido con [profiles/diagramas.md](profiles/diagramas.md) y [scripts/diagram_lib.py](scripts/diagram_lib.py).
-
-<details>
-<summary>Qué cambió desde la v1 inicial (<code>publishable-charts.skill</code>) hasta esta versión</summary>
-
-| Área | v1 inicial (`publishable-charts.skill`) | Versión actual (`publishable-graphics`) |
-|---|---|---|
-| **Motores de gráficos** | Atado exclusivamente a **Observable Plot** (Node + HTML). | Multi-motor en [references/engines.md](references/engines.md): **Julia (`CairoMakie.jl` + `AlgebraOfGraphics.jl`)**, **R (`ggplot2` + `svglite`/`ragg`)**, **Python (`matplotlib`/`altair`)** y **Observable Plot**, todos leyendo `profiles/*.json`. |
-| **Dependencias (`scripts/package.json`)** | `render.mjs` importaba `d3` sin declararlo en `package.json`. | Se agregó `"d3": "^7.9.0"` explícitamente y los scripts npm `render` y `validate-profiles`. |
-| **Renderizador CLI (`scripts/render.mjs`)** | `esc()` no escapaba `"` ni `'`; `--profile` fallaba con `\` en Windows; los flags fallaban antes de los posicionales; `wrap()` emitía línea vacía si la primera palabra era larga; solo modo claro. | Escape XML completo; resolución de rutas compatible con Windows; parser de flags independiente del orden; fix de `wrap()`; soporte para `--preset`, `--dark` y `--svg-in` (rasterización SVG→PNG con `@resvg/resvg-js` sin Playwright). |
-| **WCAG y perfiles (`profiles/*.json`)** | `good` (`#1F9E89`) fallaba WCAG AA (`3.33:1`); `margen-pasarela.mjs` usaba `#8C8C96` con texto blanco (`3.33:1`); el perfil de marca de ejemplo copiaba el azul (`#2f6fdb`) en `diagram`; sin paleta `dark` ni validador. | Nuevo [scripts/validate_profile.mjs](scripts/validate_profile.mjs) (28 chequeos WCAG 2.1 por perfil); agregado perfil científico [tidyplots.json](profiles/tidyplots.json); `good` oscurecido a `#147A6A` (`5.22:1`); agregado `contextDark` (`>= 5.18:1`), bloques `dark`, 5 `presets` y [violet.json](profiles/violet.json) anonimizado (`#5B3FD9` / `#9E8BEB`). |
-| **Librería de diagramas (`scripts/diagram_lib.py`)** | Los SVG fallaban `self_check.py` (usaban `aria-label` en vez de `<title>`/`<desc>` + `aria-labelledby`); `warnings` global no se reiniciaba; ancho y fuente fijos; sin rectángulo de fondo, etiquetas con máscara ni modo claro/oscuro estático. | Emite `<title id="{mid}-title">`, `<desc id="{mid}-desc">` y `aria-labelledby` (pasa `self_check.py`); agrega `reset_warnings()`, `edge_label()`, `legend()`, `.dg-bg`, `width`/`font` del perfil y `theme="auto"\|"light"\|"dark"`. |
-| **Ejemplos de diagramas** | `19-contenedores.svg` tenía 2 rutas superpuestas detectadas por `verify_geometry.py` (155 px y 110 px); `maquina_de_estados.py` no usaba los helpers de `diagram_lib.py`. | Rutas corregidas en [arquitectura_c4.py](examples/diagramas/arquitectura_c4.py) y unificado [maquina_de_estados.py](examples/diagramas/maquina_de_estados.py); los 3 SVG incluidos pasan `self_check.py` y `verify_geometry.py` con `0` hallazgos. |
-| **Plantilla HTML (`templates/artifact-plot.html`)** | `resize` redibujaba sin debounce; no reaccionaba a cambios de `prefers-color-scheme`; `es-PY` fijo. | `resize` con debounce de 150 ms, listener `matchMedia` para modo oscuro, `LOCALE` configurable y notas para uso offline. |
-| **Skill del agente (`SKILL.md`)** | Escrita en español; atada a herramientas exclusivas de Claude (`Claude Doc`, `SendUserFile`, `--cds-*`), Playwright para previews y solo `python3`; se solapaba con skills de arquitectura de repos. | Reescrita en inglés y hecha **agnóstica al agente** (sin nombres de herramientas propias de un host ni dependencias de skills hermanas); preview PNG sin Playwright (`--svg-in`); soporte `python3`/`python` + `uv run`; frontera clara frente a documentación viva de repositorios. |
-
-</details>
 
 ---
 
