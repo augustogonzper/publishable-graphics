@@ -1,0 +1,147 @@
+{
+  "name": "Ejemplo de marca — violeta",
+  "locale": "es-PY",
+  "font": "'DM Sans', 'Helvetica Neue', Arial, sans-serif",
+  "fontFallback": "DM Sans",
+  "fontSize": 12,
+  "titleSize": 17,
+  "width": 760,
+  "height": 380,
+  "padding": 24,
+  "marginLeft": 56,
+  "marginRight": 24,
+  "marginBottom": 36,
+  "background": "#FFFFFF",
+  "text": "#1A1A1F",
+  "textSecondary": "#5C5C66",
+  "grid": "#E6E6EA",
+  "context": "#B4B4BE",
+  "contextDark": "#676774",
+  "accent": "#5B3FD9",
+  "accentDark": "#3E2A9E",
+  "categorical": [
+    "#5B3FD9",
+    "#E07A1F",
+    "#1F9E89",
+    "#D64C7A",
+    "#3B82C4",
+    "#8C8C96"
+  ],
+  "sequential": [
+    "#EFEBFC",
+    "#C9BEF5",
+    "#9E8BEB",
+    "#7258DF",
+    "#5B3FD9",
+    "#3E2A9E"
+  ],
+  "diverging": [
+    "#B85A12",
+    "#E9A66B",
+    "#F2F2F4",
+    "#9E8BEB",
+    "#3E2A9E"
+  ],
+  "good": "#147A6A",
+  "bad": "#C8443F",
+  "dark": {
+    "background": "#1A1A1F",
+    "text": "#EEEEF2",
+    "textSecondary": "#A4A4B0",
+    "grid": "#31313A",
+    "context": "#4A4A55",
+    "contextDark": "#676774",
+    "accent": "#9E8BEB",
+    "accentDark": "#C0B2F5",
+    "good": "#3CC2A8",
+    "bad": "#F07873"
+  },
+  "presets": {
+    "report": {
+      "width": 760,
+      "height": 380,
+      "fontSize": 12,
+      "titleSize": 17,
+      "padding": 24,
+      "marginLeft": 56,
+      "marginRight": 24,
+      "marginBottom": 36,
+      "widthIn": 6.5,
+      "heightIn": 3.4
+    },
+    "slide-16x9": {
+      "width": 960,
+      "height": 500,
+      "fontSize": 15,
+      "titleSize": 22,
+      "padding": 28,
+      "marginLeft": 68,
+      "marginRight": 28,
+      "marginBottom": 44,
+      "widthIn": 10.0,
+      "heightIn": 5.2
+    },
+    "print-single": {
+      "width": 440,
+      "height": 280,
+      "fontSize": 10,
+      "titleSize": 13,
+      "padding": 16,
+      "marginLeft": 44,
+      "marginRight": 16,
+      "marginBottom": 30,
+      "widthIn": 3.5,
+      "heightIn": 2.4
+    },
+    "print-double": {
+      "width": 720,
+      "height": 360,
+      "fontSize": 10,
+      "titleSize": 14,
+      "padding": 20,
+      "marginLeft": 50,
+      "marginRight": 20,
+      "marginBottom": 34,
+      "widthIn": 7.0,
+      "heightIn": 3.6
+    },
+    "social-square": {
+      "width": 720,
+      "height": 720,
+      "fontSize": 14,
+      "titleSize": 22,
+      "padding": 32,
+      "marginLeft": 64,
+      "marginRight": 32,
+      "marginBottom": 44,
+      "widthIn": 6.0,
+      "heightIn": 6.0
+    }
+  },
+  "diagram": {
+    "light": {
+      "paper": "#ffffff",
+      "paper2": "#f6f6f9",
+      "person": "#f0f0f5",
+      "ink": "#1a1a1f",
+      "muted": "#5c5c66",
+      "edge": "#82828f",
+      "border": "#c6c6d0",
+      "group": "#dcdce4",
+      "accent": "#5B3FD9",
+      "accentTint": "#EFEBFC"
+    },
+    "dark": {
+      "paper": "#1a1a1f",
+      "paper2": "#141418",
+      "person": "#222229",
+      "ink": "rgba(255,255,255,.9)",
+      "muted": "rgba(255,255,255,.64)",
+      "edge": "#6d6d7a",
+      "border": "#484854",
+      "group": "#31313a",
+      "accent": "#9E8BEB",
+      "accentTint": "#231B45"
+    }
+  }
+}

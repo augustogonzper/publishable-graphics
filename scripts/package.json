@@ -1,0 +1,17 @@
+{
+  "name": "publishable-charts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Render de gráficos publicables con Observable Plot (SVG + PNG)",
+  "scripts": {
+    "render": "node render.mjs",
+    "validate-profiles": "node validate_profile.mjs"
+  },
+  "dependencies": {
+    "@observablehq/plot": "^0.6.19",
+    "@resvg/resvg-js": "^2.6.2",
+    "d3": "^7.9.0",
+    "jsdom": "^31.0.1"
+  }
+}
